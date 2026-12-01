@@ -6,9 +6,32 @@ The Lab is a bounded applied-learning system. It develops analytical capability 
 
 ## Current state
 
-- **C01 - Football Event Intelligence** is graded and closed. Its assessed submission is frozen at commit [`0e41ad0dbaeaad14666b41a438fb7e1b7ff90a34`](https://github.com/humphrey-nyanzi/analytical-casework-lab/commit/0e41ad0dbaeaad14666b41a438fb7e1b7ff90a34). Later governance or portfolio work must not overwrite that historical state.
-- **LP-001 - Operational Definitions & Edge Cases** is the next ready micro-lab.
-- **C02 - Cricket Match-State Strategy** remains unreleased. It may begin only after the required learning sequence is completed, reviewed, and explicitly released.
+- **C01 - Football Event Intelligence** is graded and closed at 68/100 (Developing). Its assessed submission is frozen at commit [`0e41ad0dbaeaad14666b41a438fb7e1b7ff90a34`](https://github.com/humphrey-nyanzi/analytical-casework-lab/commit/0e41ad0dbaeaad14666b41a438fb7e1b7ff90a34). Later governance or portfolio work must not overwrite that historical state.
+- **Practice work — read this carefully.** Three different things are easy to
+  conflate: a *written learning record* (a Google Drive document explaining what
+  was learned and how), a *reproducible artifact* (a notebook, SQL file or script
+  here that somebody else can re-run), and *inspected evidence* (an artifact that
+  was actually opened and checked). They are not interchangeable. A Notion status
+  of *Reviewed* records that the work was assessed; it is not a claim that an
+  artifact exists, runs, or is independently owned.
+
+  | Item | Written learning record (Drive) | Committed artifact here |
+  |---|---|---|
+  | MC-C02-01 — Simple Cricket Match-State Microcase | Yes | Yes — notebook and README |
+  | LP-001 — Operational Definitions & Edge Cases | Yes | No — README only |
+  | LP-002 — Choosing the Right Denominator | Yes | **No** |
+  | LP-003 — Python vs SQL Reconciliation | Yes | **No** |
+  | OR-C02 — Cricket Analytics Orientation | **No document** — study-notes image only | **No** |
+
+  LP-002 and LP-003 are written records of worked examples: their Drive documents
+  contain the reasoning and the arithmetic, but neither has a notebook, SQL file
+  or dataset here, so **no independently reproducible implementation exists for
+  either**. OR-C02's Notion record carries no evidence URL, and its only Drive
+  file is a study-notes image that has not been inspected; treat it as recorded,
+  not demonstrated.
+- **C02 - Cricket Match-State Strategy** is live. The evaluator released the frozen 109-match Major League Cricket dataset and started the 36-hour clock at 17:00 EAT on 1 December 2026; the submission deadline is 05:00 EAT on 3 December 2026. Work in progress is in [`cases/C02-cricket-match-state/`](cases/C02-cricket-match-state/README.md); the assessed submission will be frozen by Git commit SHA at submission.
+
+Instructions for agents and contributors working in this repository are in [AGENTS.md](AGENTS.md).
 
 ## How the Lab progresses
 
@@ -21,13 +44,27 @@ Practice develops and demonstrates individual capabilities. Formal assessments t
 ```text
 analytical-casework-lab/
 ├── README.md
-├── practice/
+├── AGENTS.md
+├── practice/                      micro-labs     <LP-ID>-<slug>/
 │   └── LP-001-operational-definitions/
-└── cases/
-    └── C01-football-event-intelligence/
+├── microcases/                    microcases     <MC-ID>-<slug>/
+│   └── MC_C02_01_Cricket_Match_State/
+├── cases/                         assessments    <C-ID>-<slug>/
+│   ├── C01-football-event-intelligence/
+│   │   ├── outputs/
+│   │   └── sql/
+│   └── C02-cricket-match-state/
+├── orientations/                  orientations   (not yet created)
+└── shared/                        shared         (not yet created)
 ```
 
-New practice, orientation, microcase, assessment, or shared-material paths are added only when that work has actually been selected or released. In particular, no C02 repository path exists before its formal release.
+`orientations/` holds framing, source discovery and the question a case will eventually ask — not analysis. `shared/` holds material genuinely reused across items.
+
+New practice, orientation, microcase, assessment, or shared-material paths are added only when that work has actually been selected or released. No C02 repository path existed before its formal release; `cases/C02-cricket-match-state/` was added only after the 30 November 2026 release.
+
+`microcases/MC_C02_01_Cricket_Match_State/` keeps its original name. It predates the current convention, and the Notion ledger cites that exact path as the MC-C02-01 evidence location, so renaming it would break a live record.
+
+Operating Standard §14 currently places the microcase under `practice/` and omits `orientations/` and `shared/`; the layout above follows item type instead. The two disagree, and **§14 requires a future governance amendment**. Until then §14 governs, and nothing is moved to force agreement. See [AGENTS.md](AGENTS.md#repository-conventions).
 
 ## What belongs here
 
@@ -46,3 +83,11 @@ Do not commit raw private data, evaluator-only material, hidden checks, expected
 ## Cases
 
 - [C01 - Football Event Intelligence](cases/C01-football-event-intelligence/README.md) evaluates whether Chelsea FCW's high regains and post-regain attacking outcomes were genuinely distinctive relative to Manchester City WFC and Arsenal WFC in the 2023/24 FA Women's Super League.
+- [C02 - Cricket Match-State Strategy](cases/C02-cricket-match-state/README.md) asks whether a batter's dismissal risk and scoring rate change over the first balls of an innings, once innings phase is considered, and which bowling-side intervention follows from the evidence.
+
+## Practice
+
+- [MC-C02-01 — Simple Cricket Match-State Microcase](microcases/MC_C02_01_Cricket_Match_State/README.md) asks how chase success differed by the gap between required and current run rate at the end of over 10, using synthetic data. This is the only practice item with a committed notebook in this repository.
+- [LP-001 — Operational Definitions & Edge Cases](practice/LP-001-operational-definitions/README.md) records the micro-lab for turning an ambiguous sports concept into a plain-language definition, a measurable rule and a tested implementation. The folder holds the lab definition, not an implementation.
+
+LP-002, LP-003 and OR-C02 have no folder here. Their evidence is a written learning record in Google Drive — and, for OR-C02, a study-notes image only — so there is nothing in this repository to read, run or link for them.
